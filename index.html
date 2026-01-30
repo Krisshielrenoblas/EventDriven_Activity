@@ -1,0 +1,306 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="sidebar" id="sidebar">
+       <button class="close-btn" id="closeBtn">Close</button>
+
+        <h2>Menu</h2>
+        <ul id="menuItems">
+            <li>Dashboard</li>
+            <li>Profile</li>
+            <li>Settings</li>
+            <li>Logout</li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <button id="toggleBtn">Toggle Sidebar</button>
+
+       
+        <p id="statusText">Sidebar is CLOSED</p>
+
+        <h1>Hello World!</h1>
+        <p>This is a sample sidebar project</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> -->
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="tittle">Welcome</h1>
+    <button id="changeBtn">Change Tittle</button>
+    <script>
+        const title = document.getElementById("title");
+        const btn = document.getElementById("changeBtn");
+
+        btn.addEventListener('click', () => {
+            title.textContent = "You clicked the button";
+            title.style.color = "green";
+            title.style.font  + "28px";
+        });
+    </script>
+</body>
+</html> -->
+<!-- 
+<button id = "toggle">Toggle Menu</button>
+
+<div id ="menu" class="hidden">
+    <a href ="#">Home</a> | <a href="#">Settings</a>
+</div>
+
+<style>
+    .hidden {
+        display: none;
+    }
+    #menu {
+        margin-top: 20px;
+        padding: 20px;
+        border: 1pz solid #ccc;
+    }
+</style>
+
+<script>
+    const toggleBtn = document.getElementById("toggle");
+    const menu = document.getElementById("menu");
+
+    toggleBtn.addEventListener('click', () => {
+        menu.classList.toggle("hidden");
+    });
+</script> -->
+
+<!-- <textarea id="message" placeholder="Type your message here">
+</textarea>
+
+<p>Characters : <span id="count">0</span></p>
+
+<script>
+    const message = document.querySelector("#message");
+    const count = document.querySelector("#count");
+
+    message.addEventListener("input", () => {
+        const length = message.value.length;
+        count.textContent = length;
+    });
+</script> -->
+
+<!-- <input id="itemInput" placeholder="New Item.......">
+<button id="addItem">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+    const input = document.querySelector("#itemInput");
+    const addBtn = document.querySelector("#addItem");
+    const list = document.querySelector("#list");
+
+    addBtn.addEventListener('click', () => {
+        const text = input.value.trim();
+
+        if(text === "") return;
+
+        const li = document.createElement("li");
+
+        li.textContent = text;
+
+        list.appendChild(li);
+
+        input.value = "";
+
+        input.focus();
+    });
+</script> -->
+
+<!-- <ul id="tasks">
+    <li>Task 1 <button class="delete">Delete</button></li>
+    <li>Task 2 <button class="delete">Delete</button></li>
+    <li>Task 3 <button class="delete">Delete</button></li>
+</ul>
+
+<script>
+    const tasks = document.getElementById("tasks");
+
+    tasks.addEventListener('click', (e) => {
+        if(e.target.classList.contains("delete")){
+            e.target.parentElement.remove();
+        }
+    });
+</script>
+
+<p id="status">Status waiting.....</p>
+
+<script>
+    const status = document.querySelector("#status");
+
+    document.addEventListener("keydown", (e) =>{
+        if(e.key === "o" || e.key == "O"){
+            status.textContent = "Status: OPENED";
+        }else if(e.key === "c" || e.key == "C"){
+            status.textContent = "Status: CLOSED";
+        }
+    });
+</script>
+
+<button id="themeBtn">Toggle Button</button>
+
+<style>
+    .dark {
+        background: black;
+        color: white;
+    }
+</style>
+
+<script>
+    const themeBtn = document.querySelector("#themeBtn");
+
+    themeBtn.addEventListener("click", () =>{
+        document.body.classList.toggle("dark");
+
+        const isDarkMode = document.body.classList.contains("dark");
+
+        themeBtn.textContent =isDarkMode ? "Toggle Light Mode" : "Toggle Dark Mode";
+    })
+</script> -->
+
+
+
+
+
+
+<!-- ACTIVITY -->
+
+  <!-- Part A -->
+  <h2 id="title">Welcome</h2>
+  <button id="changeBtn">Open Portal</button>
+
+  <script>
+    const title = document.getElementById("title");
+    const changeBtn = document.getElementById("changeBtn");
+
+    changeBtn.addEventListener("click", () => {
+      title.textContent = "JavaScript Portal Open!";
+    });
+  </script>
+
+
+  <!-- Part B -->
+  <p id="note">System Message</p>
+  <button id="styleBtn">Apply Style</button>
+
+  <script>
+    const note = document.getElementById("note");
+    const styleBtn = document.getElementById("styleBtn");
+
+    styleBtn.addEventListener("click", () => {
+      note.style.color = "green";
+      note.style.fontSize = "28px";
+      note.style.fontWeight = "bold";
+    });
+  </script>
+
+  <!-- Part C -->
+  <input id="username" placeholder="Enter name">
+  <button id="showBtn">Submit</button>
+  <p id="display"></p>
+
+  <script>
+    const username = document.getElementById("username");
+    const showBtn = document.getElementById("showBtn");
+    const display = document.getElementById("display");
+
+    showBtn.addEventListener("click", () => {
+      display.textContent = "Hello, " + username.value + "!";
+      username.value = "";
+    });
+  </script>
+
+  <!-- Part D -->
+  <button id="toggleInfo">Show Info</button>
+  <div id="info">Reminder text</div>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleInfo");
+    const info = document.getElementById("info");
+
+    toggleBtn.addEventListener("click", () => {
+      if (info.style.display === "none") {
+        info.style.display = "block";
+        toggleBtn.textContent = "Hide Info";
+      } else {
+        info.style.display = "none";
+        toggleBtn.textContent = "Show Info";
+      }
+    });
+  </script>
+
+  <!-- Part E -->
+  <input id="item" placeholder="Add item">
+  <button id="addItem">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    const item = document.getElementById("item");
+    const addItem = document.getElementById("addItem");
+    const list = document.getElementById("list");
+
+    addItem.addEventListener("click", () => {
+      if (item.value !== "") {
+        const li = document.createElement("li");
+        li.textContent = item.value;
+        list.appendChild(li);
+        item.value = "";
+      } else {
+        item.value = ".";
+      }
+    });
+  </script>
+
+  <!-- Part F -->
+  <ul id="tasks">
+    <li>Task <button class="remove">Delete</button></li>
+    <li>Task <button class="remove">Delete</button></li>
+    <li>Task <button class="remove">Delete</button></li>
+  </ul>
+
+  <script>
+    const tasks = document.getElementById("tasks");
+
+    tasks.addEventListener("click", (e) => {
+      if (e.target.classList.contains("remove")) {
+        e.target.parentElement.remove();
+      }
+    });
+  </script>
+
+  <!-- Part G -->
+  <p id="status">Status</p>
+
+  <script>
+    const status = document.getElementById("status");
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "O" || e.key === "o") {
+        status.textContent = "OPEN";
+      } else if (e.key === "C" || e.key === "c") {
+        status.textContent = "CLOSED";
+      }
+    });
+  </script>
+
+</body>
+</html>

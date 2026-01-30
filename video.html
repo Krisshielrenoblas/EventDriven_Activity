@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Events</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 30px;
+            text-align: center;
+        }
+        video{
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        #status{
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+        }
+        #volumeDisplay{
+            margin-top: 8px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Media: Video</h1>
+    <video id="myVideo" controls>
+        <source src=
+        "video/Download.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div id="status"> Status waiting</div>
+    <div id="volumeDisplay">Volume: 100%</div>
+    
+</body>
+</html>
+
+<script>
+    const myVideo = document.getElementById('myVideo');
+    const status = document.getElementById('status');
+    const volumeDisplay = document.getElementById('volumeDisplay');
+
+    myVideo.addEventListener('play', () => {
+        status.textContent = 'Status: Playing';
+    });
+
+    myVideo.addEventListener('pause', () => {
+        status.textContent = 'Status: Paused';
+    });
+
+    myVideo.addEventListener('ended', () => {
+        status.textContent = 'Status: Ended';
+    });
+
+    myVideo.addEventListener('volumechange', () => {
+        const volumePercent = Math.round(myVideo.volume * 100);
+        volumeDisplay.textContent = "Volume: " + volumePercent + "%";
+    });
+
+</script>

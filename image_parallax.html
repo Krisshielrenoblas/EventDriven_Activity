@@ -1,0 +1,172 @@
+<!-- ACTIVITY January 30, 2026-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyTube Player</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+   
+    .hero {
+      height: 300px;
+      background-image: url("https://img.freepik.com/premium-photo/abstract-neon-lights-background-with-smoke-fog-grunge-texture_324689-575.jpg?semt=ais_user_personalization&w=740&q=80");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+   
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+
+    .main {
+      flex: 3;
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 500px;
+    }
+
+    .info {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    
+    .sidebar {
+      flex: 1;
+      margin-left: 15px;
+      background: #222;
+      color: white;
+      padding: 15px;
+      border-radius: 5px;
+      display: none;
+    }
+
+    .sidebar h3 {
+      margin-top: 0px;
+    }
+
+    .toggle-btn {
+      margin-bottom: 50px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: #3cf5be;
+      color: rgb(2, 58, 14);
+      border: none;
+      cursor: pointer;
+    }
+
+   
+    .log {
+      margin-top: 10px;
+      background: #dfbdbd;
+      padding: 20px;
+      height: 200px;
+      overflow-y: auto;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="hero">
+    Activity Youtube Player
+  </div>
+
+  
+  <div class="container">
+
+   
+    <div class="main">
+      <video id="video" controls>
+        <source src="video/Download.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+
+      <div class="info">
+        <p>Status: <span id="status">Paused</span></p>
+        <p>Volume: <span id="volume">100%</span></p>
+      </div>
+
+      <button class="toggle-btn" onclick="toggleSidebar()">Suggested Videos</button>
+
+      <div class="log" id="log">
+        <strong>Event Log:</strong><br>
+      </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+      <h3>Suggested Videos</h3>
+      <ul>
+        <li>Video 1</li>
+        <li>Video 2</li>
+        <li>Video 3</li>
+        <li>Video 4</li>
+        <li>Video 5</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const statusText = document.getElementById("status");
+    const volumeText = document.getElementById("volume");
+    const logBox = document.getElementById("log");
+    const sidebar = document.getElementById("sidebar");
+
+    function logEvent(message) {
+      logBox.innerHTML += message + "<br>";
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    video.addEventListener("play", () => {
+      statusText.textContent = "Playing";
+      logEvent("PLAY event fired");
+    });
+
+    video.addEventListener("pause", () => {
+      statusText.textContent = "Paused";
+      logEvent("PAUSE event fired");
+    });
+
+    video.addEventListener("ended", () => {
+      statusText.textContent = "Ended";
+      logEvent("ENDED event fired");
+    });
+
+    video.addEventListener("volumechange", () => {
+      let vol = Math.round(video.volume * 100);
+      volumeText.textContent = vol + "%";
+      logEvent("VOLUME CHANGE event fired: " + vol + "%");
+    });
+
+    function toggleSidebar() {
+      sidebar.style.display =
+        sidebar.style.display === "block" ? "none" : "block";
+    }
+  </script>
+
+</body>
+</html>
