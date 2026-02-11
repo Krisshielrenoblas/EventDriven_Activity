@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Glow Background */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  filter: blur(120px);
+  z-index: -1;
+}
+body::before {
+  background: rgba(0,245,255,0.4);
+  top: 20%;
+  left: 10%;
+}
+body::after {
+  background: rgba(255,0,200,0.4);
+  bottom: 20%;
+  right: 10%;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: -260px;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  backdrop-filter: blur(20px);
+  background: rgba(0,0,0,0.6);
+  padding-top: 80px;
+  transition: 0.4s ease;
+}
+.sidebar a {
+  display: block;
+  padding: 15px 25px;
+  color: white;
+  text-decoration: none;
+  position: relative;
+}
+.sidebar a::after {
+  content: "";
+  position: absolute;
+  left: 25px;
+  bottom: 10px;
+  width: 0%;
+  height: 2px;
+  background: #00f5ff;
+  transition: 0.3s;
+}
+.sidebar a:hover::after {
+  width: 60%;
+}
+.sidebar.open {
+  left: 0;
+}
+
+/* Menu Button */
+.menu-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 1000;
+  transition: 0.3s;
+}
+.menu-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* Sections */
+section {
+  padding: 120px 10%;
+  min-height: 100vh;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  background: url("https://www.hdcarwallpapers.com/thumbs/2024/ferrari_supercar_concept_8k_2-t2.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1.5s ease forwards;
+}
+.hero-title {
+  font-size: 60px;
+  font-weight: 800;
+  background: linear-gradient(45deg, #00f5ff, #ff00c8, #00f5ff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s infinite linear;
+}
+.hero-subtitle {
+  margin-top: 20px;
+  opacity: 0.8;
+}
+
+/* Titles */
+h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+h2::after {
+  content: "";
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+}
+
+/* Projects */
+.project {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  margin: 15px 0;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: 0.4s;
+}
+.project:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(0,245,255,0.6);
+}
+
+/* Video */
+#video video {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+}
+.reveal.active {
+  animation: fadeUp 1s ease forwards;
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" id="menuBtn">☰</div>
+
+<div class="sidebar" id="sidebar">
+  <a href="#hero">Hero</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#video">Video</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Welcome to My Portfolio</h1>
+    <p class="hero-subtitle">Creative Imagination • Designer of fictional world • Problematic</p>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About</h2>
+  <p>I have two hands the left and the right.</p>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="project">Project 1</div>
+  <div class="project">Project 2</div>
+  <div class="project">Project 3</div>
+</section>
+
+<section id="video" class="reveal">
+  <h2>Featured Video</h2>
+  <video id="featuredVideo" muted controls>
+    <source src="video/Download.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <p>Overthing, Eating, Sleeping, Magtulala</p>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <p>Email: krisshielmae@gmail.com</p>
+</section>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menuBtn");
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".sidebar a");
+let currentSection = 0;
+
+/* Toggle Sidebar */
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+});
+
+/* Close sidebar when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!sidebar.contains(e.target) && e.target !== menuBtn) {
+    sidebar.classList.remove("open");
+  }
+});
+
+/* Close sidebar when link clicked (let anchor handle scrolling) */
+navLinks.forEach((link, index) => {
+  link.addEventListener("click", () => {
+    currentSection = index;
+    sidebar.classList.remove("open");
+  });
+});
+
+/* Track Current Section */
+window.addEventListener("scroll", () => {
+  sections.forEach((section, index) => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+      currentSection = index;
+    }
+  });
+
+  document.querySelector(".hero").style.backgroundPositionY =
+    window.scrollY * 0.5 + "px";
+});
+
+/* Reveal + Video */
+const reveals = document.querySelectorAll(".reveal");
+const video = document.getElementById("featuredVideo");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+      if (entry.target.id === "video") video.play();
+    } else {
+      if (entry.target.id === "video") video.pause();
+    }
+  });
+}, { threshold: 0.4 });
+
+reveals.forEach(section => observer.observe(section));
+
+/* Arrow Navigation */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") {
+    currentSection = Math.min(currentSection + 1, sections.length - 1);
+    sections[currentSection].scrollIntoView();
+  }
+  if (e.key === "ArrowUp") {
+    currentSection = Math.max(currentSection - 1, 0);
+    sections[currentSection].scrollIntoView();
+  }
+});
+</script>
+
+</body>
+</html>

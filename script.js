@@ -63,5 +63,4 @@ document.addEventListener('keydown', function (event) {
     }
 });
 
-/* Initial state */
 updateStatus();
